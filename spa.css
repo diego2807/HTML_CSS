@@ -1,0 +1,332 @@
+/* ==========================================================================
+   1. VARIABLES DE DISEÑO Y CONFIGURACIÓN GLOBAL
+   ========================================================================== */
+html {
+    scroll-behavior: smooth; /* Hace que el deslizamiento entre secciones sea suave al hacer clic en el menú */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fcfbfa; /* Color arena/hueso muy suave que transmite calma */
+    color: #4a3f35;            /* Texto café tierra oscuro (evita el negro puro agresivo) */
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. MENÚ DE NAVEGACIÓN FIJO (Header)
+   ========================================================================== */
+header {
+    background-color: rgba(255, 255, 255, 0.95); /* Fondo blanco con transparencia elegante */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    position: sticky;       /* Mantiene el menú fijo en la parte superior al bajar la página */
+    top: 0;
+    z-index: 1000;          /* Asegura que el menú siempre quede por encima del contenido */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03); /* Sombra sutil inferior */
+}
+
+header .logo {
+    font-weight: bold;
+    letter-spacing: 3px;    /* Separa las letras para un estilo premium */
+    color: #2c4c38;         /* Verde eucalipto de la marca */
+    font-size: 20px;
+}
+
+header nav a {
+    color: #5c5043;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease; /* Suaviza el cambio de color al pasar el cursor */
+}
+
+header nav a:hover {
+    color: #2c4c38;         /* Cambia a verde al pasar el ratón */
+}
+
+/* ==========================================================================
+   3. SECCIÓN HERO (Banner de Inicio con Imagen de Fondo)
+   ========================================================================== */
+.hero {
+    /* Gradiente oscuro encima de la foto de Unsplash para garantizar que el texto blanco sea legible */
+    background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), 
+                url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=80');
+    background-size: cover;
+    background-position: center;
+    height: 70vh;          /* Ocupa el 70% de la altura de la pantalla visual */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+    padding: 0 20px;
+}
+
+.hero-contenido h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    font-weight: 300;      /* Tipografía delgada y sofisticada */
+    letter-spacing: 1px;
+}
+
+.hero-contenido p {
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+}
+
+.btn-principal {
+    background-color: #2c4c38;
+    color: white;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 25px;   /* Botón completamente ovalado moderno */
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: inline-block;
+    transition: background-color 0.3s;
+}
+
+.btn-principal:hover {
+    background-color: #1e3527; /* Verde más oscuro al hacer hover */
+}
+
+/* ==========================================================================
+   4. MAQUETACIÓN DE LAS SECCIONES GENERALES
+   ========================================================================== */
+.seccion-contenedor {
+    padding: 80px 8%;      /* Gran espacio superior e inferior para que el diseño "respire" */
+}
+
+.seccion-contenedor h2 {
+    font-size: 32px;
+    text-align: center;
+    color: #2c4c38;
+    margin-bottom: 5px;
+    font-weight: 400;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #8a7a6b;
+    margin-bottom: 45px;
+    font-style: italic;
+}
+
+/* ==========================================================================
+   5. DISEÑO DE TARJETAS DE SERVICIOS (Grid Responsivo)
+   ========================================================================== */
+.grid-servicios {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;       /* Envía las tarjetas abajo automáticamente en celulares */
+}
+
+.tarjeta-servicio {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;      /* Mantiene los bordes redondeados en la imagen de adentro */
+    max-width: 320px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02); /* Sombra extremadamente suave */
+    transition: transform 0.3s ease;
+}
+
+.tarjeta-servicio:hover {
+    transform: translateY(-5px); /* Pequeña animación de elevación */
+}
+
+.tarjeta-servicio img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;     /* Recorta e integra la imagen de forma simétrica */
+}
+
+.tarjeta-servicio h3 {
+    padding: 20px 20px 0 20px;
+    margin: 0;
+    color: #2c4c38;
+}
+
+.tarjeta-servicio p {
+    padding: 10px 20px 20px 20px;
+    margin: 0;
+    font-size: 14px;
+    color: #6e6153;
+}
+
+/* ==========================================================================
+   6. SECCIÓN DE OFERTAS (Caja de Promoción Destacada)
+   ========================================================================== */
+.seccion-fondo-especial {
+    background-color: #f2efe9; /* Cambio de color de fondo para romper la monotonía */
+}
+
+.tarjeta-oferta {
+    background-color: #ffffff;
+    border: 1px solid #d3cbbd;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(44,76,56,0.04);
+}
+
+.oferta-badge {
+    background-color: #a48262; /* Color ocre/dorado viejo para promociones */
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 14px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.descripcion-oferta {
+    color: #6e6153;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.precios {
+    margin-bottom: 25px;
+}
+
+.precios .antes {
+    text-decoration: line-through; /* Texto tachado para el precio viejo */
+    color: #b0a395;
+    margin-right: 15px;
+    font-size: 15px;
+}
+
+.precios .ahora {
+    font-size: 26px;
+    font-weight: bold;
+    color: #2c4c38;
+}
+
+.btn-oferta {
+    background-color: #a48262;
+    color: white;
+    text-decoration: none;
+    padding: 12px 35px;
+    border-radius: 25px;
+    font-weight: bold;
+    display: inline-block;
+    transition: background-color 0.3s;
+}
+
+.btn-oferta:hover {
+    background-color: #8c6e52;
+}
+
+/* ==========================================================================
+   7. SECCIÓN NOSOTROS (Diseño Flexible en Espejo)
+   ========================================================================== */
+.bloque-nosotros {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;       /* Pone la imagen abajo del texto si la pantalla es pequeña */
+}
+
+.nosotros-texto {
+    flex: 1;
+    min-width: 300px;
+}
+
+.nosotros-texto h2 {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.nosotros-imagen {
+    flex: 1;
+    min-width: 300px;
+}
+
+.nosotros-imagen img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+}
+
+/* ==========================================================================
+   8. FORMULARIO DE RESERVA (Contacto)
+   ========================================================================== */
+.seccion-fondo-contacto {
+    background-color: #f7f5f0;
+}
+
+.formulario-bloque {
+    max-width: 450px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+}
+
+.campo {
+    margin-bottom: 20px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #5c5043;
+}
+
+.campo input, .campo select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #dcd6cd;
+    border-radius: 6px;
+    box-sizing: border-box; /* Mantiene los inputs alineados dentro del Modelo de Caja */
+    background-color: #fdfdfd;
+    font-size: 14px;
+    color: #4a3f35;
+}
+
+.campo input:focus, .campo select:focus {
+    outline: none;
+    border-color: #2c4c38; /* Resalta con el verde de la marca al escribir */
+}
+
+.btn-enviar {
+    width: 100%;
+    background-color: #2c4c38;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.btn-enviar:hover {
+    background-color: #1e3527;
+}
+
+/* ==========================================================================
+   9. PIE DE PÁGINA (Footer)
+   ========================================================================== */
+footer {
+    background-color: #23221f; /* Café ultra oscuro texturizado */
+    color: #a89e95;
+    text-align: center;
+    padding: 25px 20px;
+    font-size: 13px;
+}
